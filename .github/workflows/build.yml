@@ -21,6 +21,10 @@ jobs:
       - name: Build
         run: |
           sed -i '/^\[app\]/a android.accept_sdk_license = True' buildozer.spec
+          buildozer android debug || true
+          SDK=$HOME/.buildozer/android/platform/android-sdk
+          yes | $SDK/tools/bin/sdkmanager --sdk_root=$SDK --licenses
+          $SDK/tools/bin/sdkmanager --sdk_root=$SDK "build-tools;35.0.0"
           buildozer android debug
       - uses: actions/upload-artifact@v4
         with:
